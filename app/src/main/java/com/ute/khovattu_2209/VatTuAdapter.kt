@@ -14,10 +14,3 @@ class VatTuAdapter(private val ds: List<VatTu>, private val onClick: (String) ->
         h.t2.text = "Viết tắt: ${v.tenVietTat_2209} | Nhóm: ${v.nhomPhanLoai_2209}"
         h.itemView.setOnClickListener { onClick(v.maVatTu_2209) }
     } }
-private fun xemChiTiet_2209(ma: String) {
-    val v = dsVatTu_2209.find { it.maVatTu_2209 == ma } ?: return; maChon_2209 = v.maVatTu_2209
-    txtDangChon.text = "Đang chọn: ${v.maVatTu_2209} · ${v.tenVatTu_2209} · tồn đầu ${v.tonDau_2209} (${v.tenVietTat_2209} - ${v.nhomPhanLoai_2209})"
-    val msg = "Mã vật tư: ${v.maVatTu_2209}\nTên đầy đủ: ${v.tenVatTu_2209}\nTên viết tắt: ${v.tenVietTat_2209}\nSố lượng ban đầu: ${v.tonDau_2209}\nNhóm phân loại: ${v.nhomPhanLoai_2209}"
-    AlertDialog.Builder(this).setTitle("Chi tiết vật tư").setMessage(msg).setPositiveButton("Đóng", null).show()
-}
-fun themVatTu_2209() {} }
