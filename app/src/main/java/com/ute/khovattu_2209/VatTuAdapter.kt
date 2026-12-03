@@ -1,6 +1,8 @@
 package com.ute.khovattu_2209
 
-import android.view.*; import android.widget.TextView; import androidx.recyclerview.widget.RecyclerView
+import android.view.*; import android.widget.TextView;
+import androidx.appcompat.app.AlertDialog
+import androidx.recyclerview.widget.RecyclerView
 
 class VatTuAdapter(private val ds: List<VatTu>, private val onClick: (String) -> Unit) : RecyclerView.Adapter<VatTuAdapter.VH>() {
     class VH(v: View) : RecyclerView.ViewHolder(v) {

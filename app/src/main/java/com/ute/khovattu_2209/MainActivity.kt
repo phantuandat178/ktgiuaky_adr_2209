@@ -21,4 +21,10 @@ class MainActivity : AppCompatActivity() {
         val msg = "Mã vật tư: ${v.maVatTu_2209}\nTên đầy đủ: ${v.tenVatTu_2209}\nTên viết tắt: ${v.tenVietTat_2209}\nSố lượng ban đầu: ${v.tonDau_2209}\nNhóm phân loại: ${v.nhomPhanLoai_2209}"
         AlertDialog.Builder(this).setTitle("Chi tiết vật tư").setMessage(msg).setPositiveButton("Đóng", null).show()
     }
-    fun themVatTu_2209() {} }
+    fun themVatTu_2209() {
+        val ten = edtTenVatTu.text.toString().chuanHoaTen_2209()
+        val td = edtTonDau.text.toString().trim().toIntOrNull() ?: return
+        dsVatTu_2209.add(VatTu(QuyTacVatTu_2209.taoMaVatTu_2209(++demMa_2209), ten, td, ten.vietTatTen_2209(), QuyTacVatTu_2209.phanLoai_2209(td)))
+        adapter_2209.notifyItemInserted(dsVatTu_2209.size - 1)
+        edtTenVatTu.text.clear(); edtTonDau.text.clear()
+    } }
