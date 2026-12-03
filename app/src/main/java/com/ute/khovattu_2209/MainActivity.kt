@@ -22,9 +22,10 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this).setTitle("Chi tiết vật tư").setMessage(msg).setPositiveButton("Đóng", null).show()
     }
     fun themVatTu_2209() {
-        val ten = edtTenVatTu.text.toString().chuanHoaTen_2209()
-        val td = edtTonDau.text.toString().trim().toIntOrNull() ?: return
-        dsVatTu_2209.add(VatTu(QuyTacVatTu_2209.taoMaVatTu_2209(++demMa_2209), ten, td, ten.vietTatTen_2209(), QuyTacVatTu_2209.phanLoai_2209(td)))
-        adapter_2209.notifyItemInserted(dsVatTu_2209.size - 1)
-        edtTenVatTu.text.clear(); edtTonDau.text.clear()
+        edtTenVatTu.error = null; edtTonDau.error = null; val ten = edtTenVatTu.text.toString().chuanHoaTen_2209()
+        if (ten.length !in 2..40) { edtTenVatTu.error = "Tên vật tư phải từ 2 đến 40 ký tự"; return }
+        val td = edtTonDau.text.toString().trim().toIntOrNull()
+        val nhom = if (td != null) QuyTacVatTu_2209.phanLoai_2209(td) else "Không hợp lệ"
+        if (td == null || td !in 1..9 || nhom == "Không hợp lệ") { edtTonDau.error = "Tồn đầu phải là số nguyên 1 đến 9"; return }
+        dsVatTu_2209.add(VatTu(QuyTacVatTu_2209.taoMaVatTu_2209(++demMa_2209), ten, td, ten.vietTatTen_2209(), nhom)); adapter_2209.notifyItemInserted(dsVatTu_2209.size - 1); edtTenVatTu.text.clear(); edtTonDau.text.clear()
     } }
